@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report an Item - Campus Lost and Found</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <h2>Campus Lost & Found</h2>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <!-- REPORT ITEM FORM -->
+
+    <section class="form-container">
+
+        <h1>Report a Lost or Found Item</h1>
+
+        <p>Provide the item details below to help reunite it with its owner.</p>
+
+        <form id="reportForm">
+
+            <!-- Item Title -->
+
+            <label for="title">Item Name *</label>
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Example: Samsung Mobile Phone"
+                required
+            >
+
+
+            <!-- Description -->
+
+            <label for="description">Description *</label>
+
+            <textarea
+                id="description"
+                placeholder="Describe the item, its color and identifying details..."
+                rows="4"
+                required
+            ></textarea>
+
+
+            <!-- Category -->
+
+            <label for="category">Category *</label>
+
+            <select id="category" required>
+
+                <option value="">Select Category</option>
+
+                <option value="Electronics">Electronics</option>
+
+                <option value="ID Card">ID Card</option>
+
+                <option value="Accessories">Accessories</option>
+
+                <option value="Books">Books</option>
+
+                <option value="Clothing">Clothing</option>
+
+                <option value="Other">Other</option>
+
+            </select>
+
+
+            <!-- Location -->
+
+            <label for="location">Location *</label>
+
+            <input
+                type="text"
+                id="location"
+                placeholder="Example: College Library"
+                required
+            >
+
+
+            <!-- Item Type -->
+
+            <label for="type">Report Type *</label>
+
+            <select id="type" required>
+
+                <option value="">Select Type</option>
+
+                <option value="lost">I Lost This Item</option>
+
+                <option value="found">I Found This Item</option>
+
+            </select>
+
+
+            <!-- Image Upload -->
+
+            <label for="image">Upload Item Image (Optional)</label>
+
+            <input
+                type="file"
+                id="image"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+            >
+
+            <p class="help-text">
+                Supported formats: JPG, PNG, WEBP and GIF.
+                Maximum file size: 5 MB.
+            </p>
+
+
+            <!-- Image Preview -->
+
+            <div class="image-preview-container">
+
+                <img
+                    id="imagePreview"
+                    src=""
+                    alt="Selected item preview"
+                    style="display: none;"
+                >
+
+            </div>
+
+
+            <!-- Submit Button -->
+
+            <button type="submit" class="submit-btn">
+                Submit Report
+            </button>
+
+
+            <!-- Response Message -->
+
+            <p id="reportMessage"></p>
+
+        </form>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="./js/report.js"></script>
+
+</body>
+
+</html>

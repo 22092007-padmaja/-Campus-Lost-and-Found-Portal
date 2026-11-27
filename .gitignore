@@ -1,0 +1,12 @@
+
+# Dependencies
+backend/node_modules/
+# Environment variables and secrets
+backend/.env
+# Uploaded images
+backend/uploads/
+# Logs
+*.log
+# Operating system files
+.DS_Store
+Thumbs.db

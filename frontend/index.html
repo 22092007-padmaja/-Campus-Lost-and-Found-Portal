@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Lost and Found Portal</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <h2>Campus Lost & Found</h2>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="report-item.html">Report Item</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <h1>Campus Lost & Found Portal</h1>
+
+        <p>
+            Lost something? Found something?
+            Help reunite items with their owners.
+        </p>
+
+        <a href="report-item.html" class="btn">
+            Report an Item
+        </a>
+
+    </section>
+
+
+    <!-- SEARCH AND FILTER SECTION -->
+
+    <section class="items-section">
+
+        <h2>Search Lost and Found Items</h2>
+
+        <div class="search-filters">
+
+            <!-- Keyword -->
+            <input
+                type="text"
+                id="keyword"
+                placeholder="Search item name or description"
+            >
+
+            <!-- Category -->
+            <select id="category">
+
+                <option value="">All Categories</option>
+
+                <option value="Electronics">Electronics</option>
+
+                <option value="ID Card">ID Card</option>
+
+                <option value="Accessories">Accessories</option>
+
+                <option value="Books">Books</option>
+
+                <option value="Clothing">Clothing</option>
+
+                <option value="Other">Other</option>
+
+            </select>
+
+
+            <!-- Location -->
+            <input
+                type="text"
+                id="location"
+                placeholder="Search by location"
+            >
+
+
+            <!-- Item Type -->
+            <select id="type">
+
+                <option value="">All Types</option>
+
+                <option value="lost">Lost Items</option>
+
+                <option value="found">Found Items</option>
+
+            </select>
+
+
+            <!-- SORTING FEATURE -->
+            <select id="sort">
+
+                <option value="newest">Newest First</option>
+
+                <option value="oldest">Oldest First</option>
+
+            </select>
+
+
+            <!-- Search Button -->
+            <button id="searchBtn">
+                Search
+            </button>
+
+
+            <!-- Reset Button -->
+            <button id="resetBtn" type="button">
+                Reset
+            </button>
+
+        </div>
+
+
+        <!-- REPORTED ITEMS -->
+
+        <h2>Recently Reported Items</h2>
+
+        <div
+            id="itemsContainer"
+            class="items-container"
+        >
+            Loading items...
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="./js/items.js"></script>
+
+</body>
+
+</html>

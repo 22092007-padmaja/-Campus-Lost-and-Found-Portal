@@ -1,0 +1,828 @@
+{
+  "info": {
+    "_collection_link": "https://go.postman.co/collection/60235113-900c109a-7820-4f90-8441-1f14f19b0f8a?source=collection_link",
+    "_exporter_id": "60235113",
+    "_postman_id": "900c109a-7820-4f90-8441-1f14f19b0f8a",
+    "name": "Campus Lost and Found collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Filter API returns 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"All returned items are lost items\", function () {\r\n    const data = pm.response.json();\r\n\r\n    data.items.forEach(item => {\r\n        pm.expect(item.type).to.eql(\"lost\");\r\n    });\r\n});\r\n\r\npm.test(\"Response contains item array\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.items).to.be.an(\"array\");\r\n});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Filter Lost Items",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{auth_secret_0hvl}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "items"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "query": [
+            {
+              "key": "type",
+              "value": "lost"
+            }
+          ],
+          "raw": "http://localhost:5000/api/items?type=lost"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get all items",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_1c21}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "items"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/items"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"message\": \"Items fetched successfully\",\n  \"count\": 5,\n  \"items\": [\n    {\n      \"_id\": \"6afed45bfe2dcfafda31e9d7\",\n      \"title\": \"iphone\",\n      \"description\": \"lost blue iphone\",\n      \"category\": \"Electronics\",\n      \"location\": \"Classroom\",\n      \"type\": \"lost\",\n      \"image\": \"/uploads/1795085403855-877403922.png\",\n      \"status\": \"open\",\n      \"reportedBy\": {\n        \"_id\": \"6afc2445f843d7b06359d736\",\n        \"name\": \"Rahul Kumar\",\n        \"email\": \"rahul@gmail.com\"\n      },\n      \"createdAt\": \"2026-11-19T10:50:03.870Z\",\n      \"updatedAt\": \"2026-11-19T10:50:03.870Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6afecb7bb0c9522f39bd5416\",\n      \"title\": \"water bottle\",\n      \"description\": \"black water bottle\",\n      \"category\": \"Accessories\",\n      \"location\": \"library\",\n      \"type\": \"lost\",\n      \"image\": \"\",\n      \"status\": \"open\",\n      \"reportedBy\": {\n        \"_id\": \"6afc2445f843d7b06359d736\",\n        \"name\": \"Rahul Kumar\",\n        \"email\": \"rahul@gmail.com\"\n      },\n      \"createdAt\": \"2026-11-19T10:12:11.227Z\",\n      \"updatedAt\": \"2026-11-19T10:12:11.227Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6afc6ede799cc29b6a37f304\",\n      \"title\": \"College ID Card\",\n      \"description\": \"Found a student ID card near the college canteen.\",\n      \"category\": \"ID Card\",\n      \"location\": \"College Canteen\",\n      \"type\": \"found\",\n      \"image\": \"\",\n      \"status\": \"claimed\",\n      \"reportedBy\": {\n        \"_id\": \"6afc2445f843d7b06359d736\",\n        \"name\": \"Rahul Kumar\",\n        \"email\": \"rahul@gmail.com\"\n      },\n      \"createdAt\": \"2026-11-17T15:12:30.176Z\",\n      \"updatedAt\": \"2026-11-17T16:07:33.079Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6afc6e1f799cc29b6a37f303\",\n      \"title\": \"College ID Card\",\n      \"description\": \"Found a student ID card near the canteen.\",\n      \"category\": \"ID Card\",\n      \"location\": \"College Canteen\",\n      \"type\": \"found\",\n      \"image\": \"\",\n      \"status\": \"open\",\n      \"reportedBy\": {\n        \"_id\": \"6afc2445f843d7b06359d736\",\n        \"name\": \"Rahul Kumar\",\n        \"email\": \"rahul@gmail.com\"\n      },\n      \"createdAt\": \"2026-11-17T15:09:19.838Z\",\n      \"updatedAt\": \"2026-11-17T15:09:19.838Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6afc6dc2799cc29b6a37f302\",\n      \"title\": \"Samsung Mobile Phone\",\n      \"description\": \"Black Samsung mobile phone lost near the college library.\",\n      \"category\": \"Electronics\",\n      \"location\": \"College Library\",\n      \"type\": \"lost\",\n      \"image\": \"\",\n      \"status\": \"open\",\n      \"reportedBy\": {\n        \"_id\": \"6afc2445f843d7b06359d736\",\n        \"name\": \"Rahul Kumar\",\n        \"email\": \"rahul@gmail.com\"\n      },\n      \"createdAt\": \"2026-11-17T15:07:46.070Z\",\n      \"updatedAt\": \"2026-11-17T15:07:46.070Z\",\n      \"__v\": 0\n    }\n  ]\n}",
+          "code": 200,
+          "cookie": [],
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "2023"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"7e7-Gt8Xk4080pbUTC0ARiewXMRjQvo\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 27 Nov 2026 13:00:12 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "get all items",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "items"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/items"
+            }
+          },
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r\npm.test(\"Search API returns 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Search response contains items array\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.items).to.be.an(\"array\");\r\n});\r\n\r\npm.test(\"Search results match Samsung\", function () {\r\n    const data = pm.response.json();\r\n\r\n    data.items.forEach(item => {\r\n        const text = `${item.title} ${item.description}`.toLowerCase();\r\n        pm.expect(text).to.include(\"samsung\");\r\n    });\r\n});\r\n\r\npm.test(\"Search result count is correct\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.count).to.eql(data.items.length);\r\n});\r\n"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Search Items",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{auth_secret_0m86}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "items"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "query": [
+            {
+              "key": "keyword",
+              "value": "Samsung"
+            }
+          ],
+          "raw": "http://localhost:5000/api/items?keyword=Samsung"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"message\": \"Items fetched successfully\",\n  \"count\": 1,\n  \"items\": [\n    {\n      \"_id\": \"6afc6dc2799cc29b6a37f302\",\n      \"title\": \"Samsung Mobile Phone\",\n      \"description\": \"Black Samsung mobile phone lost near the college library.\",\n      \"category\": \"Electronics\",\n      \"location\": \"College Library\",\n      \"type\": \"lost\",\n      \"image\": \"\",\n      \"status\": \"open\",\n      \"reportedBy\": {\n        \"_id\": \"6afc2445f843d7b06359d736\",\n        \"name\": \"Rahul Kumar\",\n        \"email\": \"rahul@gmail.com\"\n      },\n      \"createdAt\": \"2026-11-17T15:07:46.070Z\",\n      \"updatedAt\": \"2026-11-17T15:07:46.070Z\",\n      \"__v\": 0\n    }\n  ]\n}",
+          "code": 200,
+          "cookie": [],
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "476"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1dc-LWKkd4L++9bIAQt80en1gS2Vz9E\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 27 Nov 2026 13:05:35 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "Search Items",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "items"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "query": [
+                {
+                  "key": "keyword",
+                  "value": "Samsung"
+                }
+              ],
+              "raw": "http://localhost:5000/api/items?keyword=Samsung"
+            }
+          },
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r\npm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response contains items array\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.items).to.be.an(\"array\");\r\n});\r\n\r\npm.test(\"All results are found items\", function () {\r\n    const data = pm.response.json();\r\n\r\n    data.items.forEach(item => {\r\n        pm.expect(item.type).to.eql(\"found\");\r\n    });\r\n});\r\n\r\npm.test(\"Item count matches results\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.count).to.eql(data.items.length);\r\n});\r\n"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Filter Found Items",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{auth_secret_07kf}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "items"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "query": [
+            {
+              "key": "type",
+              "value": "found"
+            }
+          ],
+          "raw": "http://localhost:5000/api/items?type=found"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Duplicate registration returns 409\", function () {\r\n    pm.response.to.have.status(409);\r\n});\r\n\r\npm.test(\"Response contains error message\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data).to.have.property(\"message\");\r\n});\r\n\r\npm.test(\"Duplicate email is rejected\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.message.toLowerCase()).to.include(\"already\");\r\n});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Student Registration",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"name\": \"padmaja\",\r\n    \"email\": \"padmaja2026@gmail.com\",\r\n    \"password\": \"Test@12345\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/auth/register"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r\npm.test(\"Login returns 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response contains JWT token\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.token).to.be.a(\"string\").and.not.empty;\r\n});\r\n\r\npm.test(\"Login returns user details\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data).to.have.property(\"user\");\r\n});\r\n\r\nconst data = pm.response.json();\r\n\r\nif (data.token) {\r\n    pm.collectionVariables.set(\"studentToken\", data.token);\r\n}\r\n"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Student Login",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{studentToken}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"email\": \"rahul@gmail.com\",\r\n    \"password\": \"Rahul@123\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/auth/login"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r\npm.test(\"Item creation returns 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.test(\"Response contains success message\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data).to.have.property(\"message\");\r\n});\r\n\r\npm.test(\"Created item has correct title\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.item.title.toLowerCase()).to.eql(\"test laptop\");\r\n});\r\n\r\npm.test(\"Created item has image\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.item.image).to.be.a(\"string\").and.not.empty;\r\n});\r\n"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Report New Item",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{studentToken}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "formdata": [
+            {
+              "key": "title",
+              "type": "text",
+              "value": "test laptop"
+            },
+            {
+              "key": "description",
+              "type": "text",
+              "value": "\tSilver laptop found in classroom"
+            },
+            {
+              "key": "category",
+              "type": "text",
+              "value": "Electronics"
+            },
+            {
+              "key": "location",
+              "type": "text",
+              "value": "Classroom"
+            },
+            {
+              "key": "type",
+              "type": "text",
+              "value": "found"
+            },
+            {
+              "key": "image",
+              "src": [
+                "postman-cloud:///1f1ea663-5ab0-4440-8d2a-938a3478798f"
+              ],
+              "type": "file"
+            }
+          ],
+          "mode": "formdata"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "items"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/items"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r\npm.test(\"Claim submission returns 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.test(\"Response contains success message\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data).to.have.property(\"message\");\r\n});\r\n\r\npm.test(\"Claim is created successfully\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data).to.have.property(\"claim\");\r\n});\r\n\r\npm.test(\"Claim status is pending\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.claim.status).to.eql(\"pending\");\r\n});\r\n"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Submit Claim",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{studentToken}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"message\": \"This item belongs to me. I can provide proof of ownership.\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "claims",
+            "6b0985b6d615484a3ac072ff"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/claims/6b0985b6d615484a3ac072ff"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Admin claims API returns 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response contains claims\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.claims).to.be.an(\"array\");\r\n});\r\n\r\npm.test(\"Claims response contains claim records\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.claims.length).to.be.above(0);\r\n});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Get All Claims",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_03ve}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"email\": \"admin@campus.com\",\r\n    \"password\": \"Admin@123\"\r\n}"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "claims"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/claims"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r\npm.test(\"Approve claim returns 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response contains success message\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data).to.have.property(\"message\");\r\n});\r\n\r\npm.test(\"Claim approval is successful\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.claim.status).to.eql(\"approved\");\r\n});\r\n"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Approve Claim",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_03ve}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"status\": \"approved\"\r\n}"
+        },
+        "header": [],
+        "method": "PUT",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "claims",
+            "6b0986dcd615484a3ac07300"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/claims/6b0986dcd615484a3ac07300"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify Approved Item",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{studentToken}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "items"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/items"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r\npm.test(\"Student dashboard returns 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Dashboard contains statistics\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data).to.have.property(\"statistics\");\r\n});\r\n\r\npm.test(\"Dashboard contains reported items\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.reportedItems).to.be.an(\"array\");\r\n});\r\n\r\npm.test(\"Dashboard contains student claims\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.myClaims).to.be.an(\"array\");\r\n});\r\n"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Student Dashboard",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{studentToken}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "dashboard"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/dashboard"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r\npm.test(\"Admin dashboard returns 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response contains statistics\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data).to.have.property(\"statistics\");\r\n});\r\n\r\npm.test(\"Response contains recent items\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.recentItems).to.be.an(\"array\");\r\n});\r\n\r\npm.test(\"Response contains recent claims\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.recentClaims).to.be.an(\"array\");\r\n});\r\n\r\npm.test(\"Statistics contain total users\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data.statistics).to.have.property(\"totalUsers\");\r\n});\r\n"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Admin Dashboard",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_03ve}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/admin/dashboard"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Unauthorized access returns 401\", function () {\r\n    pm.response.to.have.status(401);\r\n});\r\n\r\npm.test(\"Response contains authorization error\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data).to.have.property(\"message\");\r\n});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "\tUnauthorized Dashboard Access",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "dashboard"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/dashboard"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r\npm.test(\"Student is forbidden from admin dashboard\", function () {\r\n    pm.response.to.have.status(403);\r\n});\r\n\r\npm.test(\"Response contains access denied message\", function () {\r\n    const data = pm.response.json();\r\n    pm.expect(data).to.have.property(\"message\");\r\n});\r\n"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Student Access to Admin Dashboard",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{studentToken}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/admin/dashboard"
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_1c21",
+      "secret": true
+    },
+    {
+      "key": "studentToken",
+      "value": ""
+    },
+    {
+      "key": "json_web_token_03ve",
+      "secret": true
+    }
+  ]
+}
