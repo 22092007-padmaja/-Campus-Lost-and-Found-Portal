@@ -24,7 +24,7 @@ if (registerForm) {
 
         try {
 
-            const response = await fetch(`${API_URL}/register`, {
+            const response = await fetch(`${API_URL}/auth/register`, {
 
                 method: "POST",
 
@@ -89,7 +89,7 @@ if (loginForm) {
 
         try {
 
-            const response = await fetch(`${API_URL}/login`, {
+            const response = await fetch(`${API_URL}/auth/login`, {
 
                 method: "POST",
 
