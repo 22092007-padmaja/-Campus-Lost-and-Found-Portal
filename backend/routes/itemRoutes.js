@@ -87,7 +87,7 @@ router.post("/", protect, (req, res, next) => {
 // GET, SEARCH, FILTER AND SORT ITEMS
 // =====================================
 
-router.get("/", async (req, res) => {
+router.get("/",protect, async (req, res) => {
 
     try {
 
