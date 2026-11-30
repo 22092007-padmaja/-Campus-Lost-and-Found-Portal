@@ -1,6 +1,6 @@
 
-const API_URL = "http://localhost:5000/api";
-const SERVER_URL = "http://localhost:5000";
+const API_URL = "https://campus-lost-and-found-portal-lw3j.onrender.com/api";
+const SERVER_URL = "https://campus-lost-and-found-portal-lw3j.onrender.com";
 
 
 // =====================================

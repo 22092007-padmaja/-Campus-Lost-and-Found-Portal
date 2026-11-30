@@ -1,5 +1,5 @@
-
-const API_URL = "http://localhost:5000/api/items";
+const API_URL = "https://campus-lost-and-found-portal-lw3j.onrender.com/api";
+const SERVER_URL = "https://campus-lost-and-found-portal-lw3j.onrender.com";
 
 const reportForm = document.getElementById("reportForm");
 const imageInput = document.getElementById("image");
